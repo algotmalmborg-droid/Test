@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Min Enkla Hemsida</title>
+  <style>
+    :root{--accent:#4f46e5;--bg:#f8fafc;--card:#ffffff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#111}
+    header{background:linear-gradient(90deg, rgba(79,70,229,0.95), rgba(99,102,241,0.95)); color:white; padding:1rem}
+    .container{max-width:1000px;margin:0 auto;padding:1rem}
+    nav{display:flex;align-items:center;justify-content:space-between}
+    nav a{color:rgba(255,255,255,0.9);text-decoration:none;margin-left:1rem;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr;gap:1rem;align-items:center;padding:2rem 0}
+    .hero h1{margin:0;font-size:2rem}
+    .btn{display:inline-block;background:white;color:var(--accent);padding:.6rem .9rem;border-radius:10px;text-decoration:none;font-weight:700}
+    main{padding:2rem 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+    .card{background:var(--card);padding:1.25rem;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,40,0.06)}
+    h2{margin-top:0}
+    p.lead{color:var(--muted)}
+    footer{padding:2rem 0;text-align:center;color:var(--muted)}
+    form input, form textarea{width:100%;padding:.6rem;border:1px solid #e6e9ef;border-radius:8px;margin-top:.5rem}
+    form label{font-weight:600;font-size:.9rem}
+    @media(min-width:700px){.hero{grid-template-columns:1fr 320px}.hero h1{font-size:2.4rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">Min Hemsida</div>
+        <div class="links">
+          <a href="#about">Om</a>
+          <a href="#services">Tjänster</a>
+          <a href="#contact">Kontakt</a>
+        </div>
+      </nav>
+      <div class="hero">
+        <div>
+          <h1>Hej! Välkommen till min enkla hemsida</h1>
+          <p class="lead">Detta är en ren och lättläst startsida byggd med bara HTML och CSS. Anpassa text, färger och bilder lätt.</p>
+          <p><a class="btn" href="#contact">Kontakta mig</a></p>
+        </div>
+        <div class="card">
+          <h3>Snabb info</h3>
+          <p>Starta här: ändra titeln, lägg till ditt innehåll och ladda upp en bild till servern om du vill ha illustrationer.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="card">
+      <h2>Om mig</h2>
+      <p>En kort text som berättar vem du är och vad du gör. Här kan du lägga in en presentation, länkar till sociala medier eller CV.</p>
+    </section>
+
+    <section id="services" style="margin-top:1rem">
+      <h2>Tjänster</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Design</h3>
+          <p>Enkla, rena layouter som fungerar bra på mobiler och datorer.</p>
+        </div>
+        <div class="card">
+          <h3>Utveckling</h3>
+          <p>Små webbprojekt i HTML/CSS/JS. Lätt att bygga vidare på.</p>
+        </div>
+        <div class="card">
+          <h3>Support</h3>
+          <p>Hjälp med att publicera din sida och få den live.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:1rem" class="card">
+      <h2>Kontakt</h2>
+      <form onsubmit="handleSubmit(event)">
+        <label for="name">Namn</label>
+        <input id="name" name="name" type="text" placeholder="Ditt namn">
+
+        <label for="email">E-post</label>
+        <input id="email" name="email" type="email" placeholder="mejlan@example.com">
+
+        <label for="message">Meddelande</label>
+        <textarea id="message" name="message" rows="4" placeholder="Skriv här..."></textarea>
+
+        <p style="margin-top:.75rem"><button type="submit" class="btn">Skicka</button></p>
+      </form>
+      <p id="notice" style="color:var(--muted);font-size:.9rem">Notera: detta formulär skickas inte någonstans — lägg till backend eller en tjänst för riktiga meddelanden.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; " + new Date().getFullYear() + " Ditt Namn — Byggd med ❤️ i HTML</p>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value || 'Okänd';
+      alert('Tack, ' + name + '! Det här formuläret är en demo och skickas inte.');
+    }
+
+    // Sätt år i footern om JavaScript är aktivt
+    (function(){
+      try{
+        const footerP = document.querySelector('footer p');
+        if(footerP) footerP.textContent = '\u00A9 ' + new Date().getFullYear() + ' Ditt Namn — Byggd med ❤️ i HTML';
+      }catch(e){/* ignored */}
+    })();
+  </script>
+</body>
+</html>
